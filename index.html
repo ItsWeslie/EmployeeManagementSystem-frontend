@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <script defer src="script.js"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+
+<body class="bg-gray-50 font-sans">
+  <!-- Navigation -->
+  <nav class="bg-white shadow fixed w-full z-20 top-0 left-0">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold text-blue-700">EMS</h1>
+      <div class="space-x-4">
+        <a href="#" onclick="navigateTo('hero')" class="text-gray-600 hover:text-blue-600">Home</a>
+        <a href="about.html" onclick="navigateTo('about')" class="text-gray-600 hover:text-blue-600">About</a>
+        <a href="dashboard.html" onclick="navigateTo('dashboard')"
+          class="text-gray-600 hover:text-blue-600">Dashboard</a>
+        <a href="login.html" class="text-gray-600 hover:text-blue-600" id="authLink">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero"
+    class="relative bg-contain bg-center text-white py-32 px-4 text-center transition-opacity duration-1000"
+    style="background-image: url(/images/img1.jpeg);">
+    <div class="absolute inset-0 bg-black bg-opacity-50 z-10"></div>
+    <div class="relative z-20 max-w-4xl mx-auto p-8">
+      <h1 class="text-4xl font-bold mb-4">Welcome to Employee Management System</h1>
+      <p class="text-lg">Manage your workforce effectively with smart tools and real-time insights.</p>
+    </div>
+
+    <!-- Left Arrow -->
+    <button id="prevHero"
+      class="absolute top-1/2 left-4 transform -translate-y-1/2 bg-blue-600 bg-opacity-70 text-white p-2 rounded-full hover:bg-blue-700 z-30">
+      <i data-feather="chevron-left"></i>
+    </button>
+
+    <!-- Right Arrow -->
+    <button id="nextHero"
+      class="absolute top-1/2 right-4 transform -translate-y-1/2 bg-blue-600 bg-opacity-70 text-white p-2 rounded-full hover:bg-blue-700 z-30">
+      <i data-feather="chevron-right"></i>
+    </button>
+  </section>
+
+
+  <!-- About Section -->
+  <section id="about" class="bg-white py-16 px-4 text-center opacity-0 transition-opacity duration-1000">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-bold mb-4">About EMS</h2>
+      <p class="text-gray-700 text-lg">EMS is a powerful, easy-to-use system that helps HR teams and managers streamline
+        employee tracking, onboarding, and data analysis.</p>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="bg-white py-16 px-4 text-center opacity-0 transition-opacity duration-1000 mt-24">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold mb-12">Core Features</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="p-6 bg-gray-50 rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition">
+          <i data-feather="user-check" class="w-12 h-12 text-blue-600 mx-auto mb-4"></i>
+          <h3 class="text-xl font-semibold mb-2">Employee Tracking</h3>
+          <p class="text-gray-600">Monitor roles, attendance, and performance with ease.</p>
+        </div>
+        <div class="p-6 bg-gray-50 rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition">
+          <i data-feather="edit-3" class="w-12 h-12 text-blue-600 mx-auto mb-4"></i>
+          <h3 class="text-xl font-semibold mb-2">Quick Onboarding</h3>
+          <p class="text-gray-600">Add new employees in just a few clicks with our clean UI.</p>
+        </div>
+        <div class="p-6 bg-gray-50 rounded-lg shadow hover:shadow-xl transform hover:scale-105 transition">
+          <i data-feather="bar-chart" class="w-12 h-12 text-blue-600 mx-auto mb-4"></i>
+          <h3 class="text-xl font-semibold mb-2">Insights Dashboard</h3>
+          <p class="text-gray-600">Get real-time statistics and insights about your team.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="bg-gray-50 py-16 px-4 text-center opacity-0 transition-opacity duration-1000">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold mb-12">Our Team</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-lg shadow hover:shadow-xl transition">
+          <img src="/images/person1.jpg" class="rounded-full w-29 h-29 mx-auto mb-4" alt="Team Member" />
+          <h3 class="text-xl font-semibold">Anjali Rao</h3>
+          <p class="text-gray-600">Project Manager</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow hover:shadow-xl transition">
+          <img src="/images/person2.jpg" class="rounded-full w-29 h-29 mx-auto mb-4" alt="Team Member" />
+          <h3 class="text-xl font-semibold">Ravi Sharma</h3>
+          <p class="text-gray-600">Lead Developer</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow hover:shadow-xl transition">
+          <img src="/images/person3.jpg" class="rounded-full w-29 h-29 mx-auto mb-4" alt="Team Member" />
+          <h3 class="text-xl font-semibold">Sneha Mehta</h3>
+          <p class="text-gray-600">UI/UX Designer</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="bg-white py-16 px-4 text-center opacity-0 transition-opacity duration-1000">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold mb-12">Testimonials</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-gray-100 p-6 rounded-lg shadow">
+          <p class="italic text-gray-700">"This system has transformed how we manage our workforce. It's fast,
+            intuitive, and reliable."</p>
+          <h4 class="mt-4 font-semibold text-blue-600">— Amit Verma, HR Head</h4>
+        </div>
+        <div class="bg-gray-100 p-6 rounded-lg shadow">
+          <p class="italic text-gray-700">"Onboarding used to take days. Now it takes minutes. EMS is a must-have for
+            any growing company."</p>
+          <h4 class="mt-4 font-semibold text-blue-600">— Priya Singh, Team Lead</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="bg-gray-100 py-16 px-4 text-center opacity-0 transition-opacity duration-1000">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-bold mb-12">Frequently Asked Questions</h2>
+      <div class="text-left space-y-6">
+        <div>
+          <h4 class="font-semibold text-lg">🟦 How do I add a new employee?</h4>
+          <p class="text-gray-600">Click on "Add Employee" in the top navigation and fill out the form.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-lg">🟦 Is this system mobile-friendly?</h4>
+          <p class="text-gray-600">Yes! EMS is fully responsive and optimized for all devices.</p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-lg">🟦 Can I export employee data?</h4>
+          <p class="text-gray-600">Export features will be included in upcoming versions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Back to Top -->
+  <button onclick="window.scrollTo({top:0, behavior:'smooth'})"
+    class="fixed bottom-6 right-6 bg-blue-600 text-white p-3 rounded-full shadow-lg hover:bg-blue-700 z-50">
+    <i data-feather="arrow-up"></i>
+  </button>
+
+  <!-- Footer -->
+  <footer class="bg-white text-center py-6 mt-10 shadow-inner">
+    <p class="text-gray-600">&copy; 2025 Employee Management System. All rights reserved.</p>
+  </footer>
+
+  <script>
+    feather.replace();
+
+
+    const isLoggedIn = localStorage.getItem('loggedIn') === 'true';
+    const authLink = document.getElementById('authLink');
+
+    if (isLoggedIn) {
+      authLink.textContent = 'Logout';
+      authLink.href = '#';
+      authLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('loggedIn');
+        window.location.reload();
+      });
+    } else {
+      authLink.textContent = 'Login';
+      authLink.href = 'login.html';
+    }
+
+    // Reveal sections on scroll
+    const revealSections = document.querySelectorAll('section');
+
+    function revealOnScroll() {
+      revealSections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= window.innerHeight * 0.85) {
+          section.classList.remove('opacity-0');
+          section.classList.add('opacity-100');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+
+    const hero = document.getElementById('hero');
+    const heroImages = [
+      '/images/img1.jpeg',
+      '/images/img2.jpg',
+      '/images/img3.jpg'
+    ];
+    let current = 0;
+    let interval;
+
+    function changeHeroImage(index) {
+      hero.classList.add('opacity-0');
+      setTimeout(() => {
+        current = (index + heroImages.length) % heroImages.length;
+        hero.style.backgroundImage = `url('${heroImages[current]}')`;
+        hero.classList.remove('opacity-0');
+      }, 500);
+    }
+
+    // Manual navigation
+    document.getElementById('prevHero').addEventListener('click', () => {
+      changeHeroImage(current - 1);
+      resetInterval();
+    });
+
+    document.getElementById('nextHero').addEventListener('click', () => {
+      changeHeroImage(current + 1);
+      resetInterval();
+    });
+
+    // Automatic slideshow every 5 seconds
+    function startInterval() {
+      interval = setInterval(() => {
+        changeHeroImage(current + 1);
+      }, 5000);
+    }
+
+    function resetInterval() {
+      clearInterval(interval);
+      startInterval();
+    }
+
+    
+    window.addEventListener('load', () => {
+      startInterval();
+    });
+  </script>
+
+  <style>
+    .hidden {
+      display: none;
+    }
+
+    .opacity-0 {
+      opacity: 0;
+    }
+
+    .opacity-100 {
+      opacity: 1;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .opacity-0 {
+      @apply opacity-0 transition-opacity duration-500;
+    }
+  </style>
+</body>
+
+</html>

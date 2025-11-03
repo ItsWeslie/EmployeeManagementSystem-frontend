@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Employee Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+
+<body class="bg-gray-50 font-sans">
+
+  <!-- Navigation -->
+  <nav class="bg-white shadow fixed w-full z-20 top-0 left-0">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="index.html" class="text-xl font-bold text-blue-700">EMS</a>
+      <div class="space-x-4">
+        <a href="index.html" class="text-gray-600 hover:text-blue-600">Home</a>
+        <a href="about.html" class="text-blue-600 font-semibold">About</a>
+        <a href="dashboard.html" class="text-gray-600 hover:text-blue-600">Dashboard</a>
+        <a href="login.html" class="text-gray-600 hover:text-blue-600" id="authLink">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero About Header -->
+  <header class="bg-gray-600 text-white text-center pt-32 pb-20">
+    <h1 class="text-4xl font-bold mb-4">About EMS</h1>
+    <p class="text-lg max-w-2xl mx-auto">A modern workforce management solution designed to streamline HR operations and
+      empower teams.</p>
+  </header>
+
+  <!-- Mission & Vision -->
+  <section class="py-16 px-6 bg-white">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 text-left">
+
+      <!-- Our Mission (Image aligned left, text centered) -->
+      <div class="mt-2">
+        <div class="flex items-center gap-3 mb-1">
+          <img src="/images/mission.png" alt="Mission Icon" class="w-10 h-10" />
+          <h2 class="text-2xl font-semibold text-gray-800 m-2">Our Mission</h2>
+        </div>
+        <p class="text-gray-800">
+          To simplify employee management for businesses of all sizes through intelligent tools, real-time analytics,
+          and a seamless user experience.
+        </p>
+      </div>
+
+      <!-- Our Vision (Image aligned left, text centered, slightly lower margin) -->
+      <div class="mt-2">
+        <div class="flex items-center gap-3 mb-1">
+          <img src="/images/vision.png" alt="Vision Icon" class="w-10 h-10" />
+          <h2 class="text-2xl font-semibold text-gray-800 m-2">Our Vision</h2>
+        </div>
+        <p class="text-gray-800">
+          To be the leading HR tech solution for building productive, informed, and happy workplaces around the world.
+        </p>
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- Feature Cards -->
+  <section class="py-20 bg-gray-100">
+    <div class="max-w-6xl mx-auto text-center">
+      <h2 class="text-3xl font-bold text-gray-800 mb-10">What Makes EMS Powerful</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-lg shadow hover:shadow-xl transition">
+          <i data-feather="users" class="w-10 h-10 text-blue-600 mb-4"></i>
+          <h3 class="font-semibold text-xl mb-2">Smart Employee Records</h3>
+          <p class="text-gray-600 text-sm">Securely manage employee data, documents, and work history in one place.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow hover:shadow-xl transition">
+          <i data-feather="clock" class="w-10 h-10 text-blue-600 mb-4"></i>
+          <h3 class="font-semibold text-xl mb-2">Time Tracking</h3>
+          <p class="text-gray-600 text-sm">Track attendance, shifts, and leaves in real time with full transparency.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow hover:shadow-xl transition">
+          <i data-feather="bar-chart-2" class="w-10 h-10 text-blue-600 mb-4"></i>
+          <h3 class="font-semibold text-xl mb-2">Real-time Insights</h3>
+          <p class="text-gray-600 text-sm">Make informed decisions with easy-to-read analytics and reports.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Values -->
+  <section class="bg-white py-20 px-6 text-center">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-bold mb-8 text-gray-800">Our Core Values</h2>
+      <ul class="text-gray-800 space-y-4 text-lg text-left list-disc list-inside">
+        <li>Transparency and trust in every feature</li>
+        <li> User-first design for easy adoption</li>
+        <li> Data privacy and security as top priority</li>
+        <li> Continuous innovation and feedback-driven development</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Meet the Team Preview -->
+  <section class="bg-gray-50 py-20 text-center">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold mb-10">Meet Our Team</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-lg shadow">
+          <img src="/images/person1.jpg" class="w-25 h-25 rounded-full mx-auto mb-4" alt="Anjali Rao" />
+          <h3 class="font-semibold text-xl">Anjali Rao</h3>
+          <p class="text-gray-600 text-sm">Project Manager</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow">
+          <img src="/images/person2.jpg" class="w-25 h-25 rounded-full mx-auto mb-4" alt="Ravi Sharma" />
+          <h3 class="font-semibold text-xl">Ravi Sharma</h3>
+          <p class="text-gray-600 text-sm">Lead Developer</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow">
+          <img src="/images/person3.jpg" class="w-25 h-25 rounded-full mx-auto mb-4" alt="Sneha Mehta" />
+          <h3 class="font-semibold text-xl">Sneha Mehta</h3>
+          <p class="text-gray-600 text-sm">UI/UX Designer</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="bg-blue-600 py-16 text-white text-center">
+    <h2 class="text-3xl font-bold mb-4">Ready to manage your team smarter?</h2>
+    <p class="mb-6 text-lg">Start using EMS today and simplify your employee management.</p>
+    <a href="dashboard.html"
+      class="inline-block bg-white text-blue-700 px-6 py-3 rounded-full font-medium hover:bg-gray-100 transition">
+      Go to Dashboard
+    </a>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white text-center py-6 mt-10 shadow-inner">
+    <p class="text-gray-600">&copy; 2025 Employee Management System. All rights reserved.</p>
+  </footer>
+
+  <script>feather.replace();</script>
+</body>
+
+</html>

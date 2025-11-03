@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Employee Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FullCalendar CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-800 font-sans">
+  <div class="min-h-screen flex overflow-hidden">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-white border-r shadow-lg">
+      <div class="p-6 border-b text-center">
+        <h1 class="text-2xl font-bold text-blue-600">Dashboard</h1>
+        <p id="welcomeMsg" class="text-sm text-gray-500">Welcome, Employee</p>
+      </div>
+      <nav class="flex flex-col justify-between h-full p-4 text-sm">
+        <div class="space-y-2">
+          <button class="w-full flex items-center gap-2 text-left py-2 px-4 hover:bg-blue-100 rounded"
+            onclick="showSection('profileSection')">
+            <i data-feather="user"></i> Profile
+          </button>
+          <button class="w-full flex items-center gap-2 text-left py-2 px-4 hover:bg-blue-100 rounded"
+            onclick="showSection('attendanceSection')">
+            <i data-feather="bar-chart-2"></i> Attendance
+          </button>
+          <button class="w-full flex items-center gap-2 text-left py-2 px-4 hover:bg-blue-100 rounded"
+            onclick="showSection('salarySection')">
+            <i data-feather="credit-card"></i> Salary
+          </button>
+          <button class="w-full flex items-center gap-2 text-left py-2 px-4 hover:bg-blue-100 rounded"
+            onclick="showSection('leaveSection')">
+            <i data-feather="calendar"></i> Leave
+          </button>
+          <button class="w-full flex items-center gap-2 text-left py-2 px-4 hover:bg-blue-100 rounded"
+            onclick="showSection('passwordSection')">
+            <i data-feather="lock"></i> Change Password
+          </button>
+          <button class="w-full flex items-center gap-2 text-left py-2 px-4 hover:bg-blue-100 rounded"
+            onclick="showSection('newsSection')">
+            <i data-feather="bell"></i>
+            <span class="flex-1">News & Notifications</span>
+            <span id="sidebarUnread" class="bg-red-500 text-white text-xs font-semibold px-1.5 rounded-full">0</span>
+          </button>
+
+          <!-- Logout Button -->
+          <button onclick="logout()"
+            class="w-full flex items-center gap-2 mt-6 py-2 px-4 text-left text-red-600 hover:bg-red-100 rounded">
+            <i data-feather="log-out"></i> Logout
+          </button>
+        </div>
+      </nav>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-8 space-y-8 overflow-y-auto">
+      <!-- Profile -->
+      <section id="profileSection" class="bg-white p-6 rounded shadow">
+        <div class="flex items-center justify-between mb-6">
+          <div class="flex items-center space-x-4">
+            <img id="profileImage" src="/images/user.png" class="w-24 h-24 rounded-full border object-contain"
+              alt="Profile">
+            <div>
+              <h2 class="text-2xl font-bold" id="employeeName">John Doe</h2>
+              <p class="text-gray-500" id="employeeRole">Software Engineer</p>
+            </div>
+          </div>
+          <button id="editToggleBtn" class="bg-blue-600 text-white px-4 py-2 rounded" onclick="toggleEdit()">Edit
+            Profile Pic</button>
+        </div>
+
+        <!-- Read-only Info Table -->
+        <div id="profileInfo" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        </div>
+
+        <!-- Edit Form (hidden initially) -->
+        <form id="editForm" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 hidden"
+          onsubmit="submitProfilePic(event)">
+
+          <div class="col-span-2">
+            <label class="block text-sm font-semibold text-gray-600 mb-1">Profile Image:</label>
+            <input type="file" id="editImage" accept="image/*" class="w-full border px-4 py-2 rounded" />
+          </div>
+
+          <div class="col-span-2 flex gap-4 mt-4">
+            <button type="submit" class="bg-green-600 text-white px-6 py-2 rounded">Save Changes</button>
+            <button type="button" class="bg-gray-300 text-black px-6 py-2 rounded"
+              onclick="toggleEdit()">Cancel</button>
+          </div>
+        </form>
+
+      </section>
+
+      <!-- Attendance -->
+      <section id="attendanceSection" class="bg-white p-6 rounded-lg shadow space-y-6 hidden">
+        <!-- Mark Attendance -->
+        <div id="markAttendanceCard"
+          class="bg-white border rounded-lg shadow p-4 flex flex-col md:flex-row md:items-center justify-between space-y-4 md:space-y-0">
+          <div>
+            <h3 class="text-lg font-semibold text-gray-800">Mark Your Attendance</h3>
+            <p id="attendanceStatusText" class="text-sm text-gray-500">Submit your attendance for today</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="presentBtn" onclick="attendanceBtn()"
+              class="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700 disabled:opacity-50">Present</button>
+          </div>
+        </div>
+
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <h2 class="text-2xl font-semibold">Attendance Overview</h2>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center text-sm">
+            <div class="bg-blue-50 p-4 rounded shadow">
+              <p class="text-gray-500">This Week</p>
+              <p id="thisWeek" class="text-xl font-bold text-blue-600">0/7</p>
+            </div>
+            <div class="bg-green-50 p-4 rounded shadow">
+              <p class="text-gray-500">This Month</p>
+              <p id="thisMonth" class="text-xl font-bold text-green-600">0/0</p>
+            </div>
+            <div class="bg-yellow-50 p-4 rounded shadow">
+              <p class="text-gray-500">Total Working Days</p>
+              <p id="totalWorkingDays" class="text-xl font-bold text-yellow-600">0</p>
+            </div>
+            <div class="bg-red-50 p-4 rounded shadow">
+              <p class="text-gray-500">Leaves Taken</p>
+              <p id="leaveTaken" class="text-xl font-bold text-red-600">0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attendance Insights -->
+        <div class="mt-4 text-sm text-gray-700 space-y-2 bg-gray-50 border border-gray-200 p-4 rounded shadow-sm">
+          <p>
+            <span class="font-semibold text-gray-800">Insight 1:</span> You attended <span
+              id="totalAttendancePercentage" class="text-blue-600 font-semibold">0%</span> of total working days.
+          </p>
+          <p>
+            <span class="font-semibold text-gray-800">Insight 2:</span> Your monthly attendance is <span
+              id="monthlyAttendancePercentage" class="text-green-600 font-semibold">0%</span>
+          </p>
+          <p>
+            <span class="font-semibold text-gray-800">Insight 3:</span> You’ve taken <span id="insight3LeaveTaken"
+              class="text-red-500 font-semibold">0 days</span> of leave in current working days.</span>
+          </p>
+          <p>
+            <span class="font-semibold text-gray-800">Recommendation:</span> Maintain at least 75% attendance to stay in
+            good standing.
+          </p>
+        </div>
+
+        <!-- 7-Day Attendance Summary -->
+        <div>
+          <h3 class="text-lg font-semibold mb-2">Last 7 Working Days</h3>
+          <div id="last7DaysContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            <!-- Cards will be injected here by JS -->
+          </div>
+        </div>
+
+        <!-- Calendar section-->
+        <div class="flex flex-col items-center w-full max-w-md mx-auto bg-white p-4 rounded-lg shadow-md">
+          <h3 class="text-lg font-semibold mb-4">Attendance Calendar</h3>
+
+          <!-- Responsive Square Container -->
+          <div class="relative w-full pb-[110%]"> <!-- 1:1 aspect ratio -->
+            <div id="attendanceCalendar" class="absolute inset-0"></div>
+          </div>
+
+          <!-- Legend Below -->
+          <div class="mt-4 w-full grid grid-cols-2 gap-2 text-sm">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 bg-green-400 rounded-sm"></span> Present
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 bg-red-400 rounded-sm"></span> Absent
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 bg-yellow-400 rounded-sm"></span> Half Day
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 bg-gray-300 rounded-sm"></span> Holiday
+            </div>
+          </div>
+        </div>
+
+        <!-- Attendance Insights & Warning -->
+        <div id="attendanceInsights" class="mt-6 space-y-3 text-sm text-center text-gray-700">
+
+          <!-- Attendance % Display -->
+          <div>
+            Attendance Rate: <span id="attendanceRate" class="font-bold text-blue-600">--%</span>
+          </div>
+
+          <!-- Conditional Warning -->
+          <div id="attendanceWarning"
+            class="hidden p-3 bg-red-100 border border-red-400 text-red-700 rounded-md text-sm flex items-center justify-center gap-2 max-w-md mx-auto">
+            <svg class="w-5 h-5 text-red-600" fill="currentColor" viewBox="0 0 20 20">
+              <path
+                d="M8.257 3.099c.366-.446.985-.554 1.431-.188.064.053.123.112.176.176l6.518 7.952c.385.47.309 1.157-.161 1.542a1.11 1.11 0 01-.707.241H4.486c-.607 0-1.1-.493-1.1-1.1a1.1 1.1 0 01.241-.707l6.63-8.012zm.743 8.901a.75.75 0 100 1.5.75.75 0 000-1.5zm0-5a.75.75 0 00-.75.75v2.5a.75.75 0 001.5 0v-2.5a.75.75 0 00-.75-.75z" />
+            </svg>
+            <span>Your attendance is below 75%. Please take corrective action.</span>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- Salary -->
+      <section id="salarySection" class="bg-white p-6 rounded-lg shadow hidden space-y-6 hidden">
+        <h2 class="text-2xl font-semibold">Salary Details</h2>
+
+        <!-- Upcoming Payment Alert -->
+        <div
+          class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-md text-yellow-700 flex items-center justify-between">
+          <div>
+            <p class="font-semibold">Next Salary Date:</p>
+            <p id="nextPaymentDate" class="text-lg"></p>
+          </div>
+          <span class="bg-yellow-200 text-yellow-800 px-3 py-1 rounded text-sm font-medium">Pending</span>
+        </div>
+
+        <!-- Monthly Salary & Breakdown -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-2">
+            <h3 class="text-lg font-semibold">Monthly Salary</h3>
+            <ul class="text-gray-700">
+              <li id="totalSalary"><strong>Total:</strong> ₹60,000</li>
+              <li id="basicPay"><strong>Basic:</strong> ₹30,000</li>
+              <li id="HRA"><strong>HRA:</strong> ₹15,000</li>
+              <li id="allowances"><strong>Allowances:</strong> ₹10,000</li>
+              <li id="deductions"><strong>Deductions:</strong> ₹5,000</li>
+            </ul>
+          </div>
+
+          <!-- Salary Insights -->
+          <div class="space-y-2">
+            <h3 class="text-lg font-semibold">Insights</h3>
+            <ul class="text-gray-700">
+              <li id="netSalary"><strong>Net This Year:</strong> ₹420,000</li>
+              <li id="monthlyAvg"><strong>Monthly Avg:</strong> ₹60,000</li>
+              <li id="tax"><strong>Tax Deducted YTD:</strong> ₹20,000</li>
+              <li id="last6MonthAvg"><strong>Last Six Month Avg:</strong> ₹20,000</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- Leave Section -->
+      <section id="leaveSection" class="bg-white p-6 rounded-lg shadow hidden hidden">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-semibold">Leave Requests</h2>
+          <button id="openLeaveModal"
+            class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            Request Leave
+          </button>
+        </div>
+
+        <!-- Insights -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-center mb-6">
+          <div class="bg-blue-50 p-4 rounded shadow">
+            <p class="text-gray-500">Total Taken</p>
+            <p id="totalLeave" class="text-xl font-bold text-blue-600">0</p>
+          </div>
+          <div class="bg-green-50 p-4 rounded shadow">
+            <p class="text-gray-500">Remaining</p>
+            <p id="remainingLeave" class="text-xl font-bold text-green-600">0</p>
+          </div>
+          <div class="bg-yellow-50 p-4 rounded shadow">
+            <p class="text-gray-500">Most Taken</p>
+            <p id="mostTakenLeave" class="text-xl font-bold text-yellow-600">Casual Leave</p>
+          </div>
+          <div class="bg-purple-50 p-4 rounded shadow">
+            <p class="text-gray-500">Longest Leave</p>
+            <p id="longestLeave" class="text-xl font-bold text-purple-600">0 Days</p>
+          </div>
+        </div>
+
+        <!-- Leave Usage Chart -->
+        <div class="w-[200px] h-[200px] mx-auto relative">
+          <canvas id="leavePieChart" class="absolute top-0 left-0 w-full h-full"></canvas>
+        </div>
+
+
+        <!-- Request History -->
+        <div>
+          <h3 class="text-lg font-semibold mb-3">Recent Leave History</h3>
+          <ul class="space-y-3" id="leaveHistory">
+          </ul>
+        </div>
+
+        <!-- Modal -->
+        <div id="leaveModal" class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 hidden">
+          <div class="bg-white w-full max-w-lg rounded-lg shadow-lg p-6 relative">
+            <button id="closeLeaveModal"
+              class="absolute top-2 right-2 text-gray-400 hover:text-black text-xl">&times;</button>
+            <h3 class="text-lg font-semibold mb-4">Apply for Leave</h3>
+            <form id="leaveForm" class="space-y-4">
+              <select class="w-full border p-2 rounded" name="leaveType" required>
+                <option value="" disabled selected>Select Leave Type</option>
+                <option value="Casual">Casual Leave</option>
+                <option value="Sick">Sick Leave</option>
+                <option value="Paid">Paid Leave</option>
+                <option value="WFH">Work From Home</option>
+              </select>
+              <div class="flex gap-4">
+                <input type="date" class="border p-2 rounded w-full" id="leaveStart" name="startDate" required />
+                <input type="date" class="border p-2 rounded w-full" id="leaveEnd" name="endDate" required />
+              </div>
+              <textarea class="w-full border p-3 rounded" placeholder="Reason for Leave" name="reason"
+                required></textarea>
+              <p id="reasonError" class="text-sm text-gray-500"></p>
+              <p id="durationInfo" class="text-sm text-gray-500"></p>
+              <button type="submit"
+                class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded w-full">Submit</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- Password -->
+      <section id="passwordSection" class="bg-white p-6 rounded-lg shadow hidden">
+        <h2 class="text-xl font-semibold mb-4">Change Your Password</h2>
+        <form id="passwordForm" class="space-y-4">
+          <input id="editCurrentPassword" type="password" placeholder="Current Password"
+            class="border px-4 py-2 rounded w-full" required />
+          <input id="editNewPassword" type="password" placeholder="New Password" class="border px-4 py-2 rounded w-full"
+            required />
+          <input id="editConfirmPassword" type="password" placeholder="Confirm Password"
+            class="border px-4 py-2 rounded w-full" required />
+          <div id="passwordError"></div>
+          <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded">Update
+            Password</button>
+        </form>
+      </section>
+
+      <!--News Section-->
+
+      <section id="newsSection" class="bg-white p-6 rounded-lg shadow space-y-4 mt-6 hidden">
+        <!-- Header -->
+        <div class="flex justify-between items-center">
+          <h2 class="text-xl font-semibold flex items-center gap-2">
+            <span>News & Notifications</span>
+            <div class="relative">
+              <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V4a2 2 0 10-4 0v1.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+              </svg>
+              <span id="unreadCount"
+                class="absolute -top-1 -right-1 bg-red-600 text-white text-xs rounded-full px-1.5 py-0.5">0</span>
+            </div>
+          </h2>
+          <button class="text-sm text-blue-600 hover:underline" onclick="markAllRead()">Mark All Read</button>
+        </div>
+
+        <!-- Feed container -->
+        <div id="newsFeed" class="space-y-4 max-h-72 overflow-y-auto pr-2"></div>
+
+        <!-- Pagination controls -->
+        <div class="flex justify-end items-center gap-2 pt-2">
+          <button id="prevBtn" class="text-sm px-3 py-1 bg-gray-200 rounded hover:bg-gray-300"
+            onclick="changePage(-1)">Prev</button>
+          <span id="pageInfo" class="text-sm text-gray-600">Page 1</span>
+          <button id="nextBtn" class="text-sm px-3 py-1 bg-gray-200 rounded hover:bg-gray-300"
+            onclick="changePage(1)">Next</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-4 right-4 hidden px-4 py-2 rounded text-white shadow-lg z-50"></div>
+</body>
+<script src="script2.js"></script>
+
+</html>
